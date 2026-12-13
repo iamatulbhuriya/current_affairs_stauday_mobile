@@ -1,4 +1,4 @@
-package com.ca_stauday
+package com.staudayca
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
