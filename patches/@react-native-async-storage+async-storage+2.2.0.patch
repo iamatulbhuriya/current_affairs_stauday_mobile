@@ -1,6 +1,6 @@
 diff --git a/node_modules/@react-native-async-storage/async-storage/Package.swift b/node_modules/@react-native-async-storage/async-storage/Package.swift
 new file mode 100644
-index 0000000..7df100a
+index 0000000..a32f99e
 --- /dev/null
 +++ b/node_modules/@react-native-async-storage/async-storage/Package.swift
 @@ -0,0 +1,43 @@
@@ -39,9 +39,9 @@ index 0000000..7df100a
 +                "ios/RNCAsyncStorage.mm",
 +                "ios/RNCAsyncStorageDelegate.h",
 +            ],
-+            publicHeadersPath: "ios",
++            publicHeadersPath: "spm-public-headers",  // not "ios": its <Target>.h sits next to a .xcodeproj dir, which SPM rejects as an umbrella layout
 +            cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"])],
-+            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .unsafeFlags(["-DFOLLY_NO_CONFIG", "-DFOLLY_MOBILE=1", "-DFOLLY_USE_LIBCPP=1", "-Wno-comma", "-Wno-shorten-64-to-32", "-DRCT_NEW_ARCH_ENABLED=1"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
++            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .unsafeFlags(["-DFOLLY_NO_CONFIG", "-DFOLLY_MOBILE=1", "-DFOLLY_USE_LIBCPP=1", "-DFOLLY_CFG_NO_COROUTINES=1", "-DFOLLY_HAVE_CLOCK_GETTIME=1", "-Wno-comma", "-Wno-shorten-64-to-32", "-DRCT_NEW_ARCH_ENABLED=1"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
 +            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
 +        ),
 +    ],
@@ -63,3 +63,11 @@ index 0000000..af5cea0
 +#import <UIKit/UIKit.h>
 +#endif
 +#endif
+diff --git a/node_modules/@react-native-async-storage/async-storage/spm-public-headers/README.md b/node_modules/@react-native-async-storage/async-storage/spm-public-headers/README.md
+new file mode 100644
+index 0000000..4c568fb
+--- /dev/null
++++ b/node_modules/@react-native-async-storage/async-storage/spm-public-headers/README.md
+@@ -0,0 +1,2 @@
++Intentionally empty public-headers dir for the SPM target (see Package.swift).
++The module is linked by name, so no headers need to be public.

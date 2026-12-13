@@ -1,6 +1,6 @@
 diff --git a/node_modules/react-native-share/Package.swift b/node_modules/react-native-share/Package.swift
 new file mode 100644
-index 0000000..10b12be
+index 0000000..f19a865
 --- /dev/null
 +++ b/node_modules/react-native-share/Package.swift
 @@ -0,0 +1,72 @@
@@ -68,7 +68,7 @@ index 0000000..10b12be
 +                "ios/WhatsAppShare.h",
 +                "ios/WhatsAppShare.m",
 +            ],
-+            publicHeadersPath: "ios",
++            publicHeadersPath: "spm-public-headers",  // not "ios": its <Target>.h sits next to a .xcodeproj dir, which SPM rejects as an umbrella layout
 +            cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"])],
 +            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
 +            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
@@ -76,6 +76,40 @@ index 0000000..10b12be
 +    ],
 +    cxxLanguageStandard: .cxx20
 +)
+diff --git a/node_modules/react-native-share/ios/RNShare.h b/node_modules/react-native-share/ios/RNShare.h
+index aec3520..1e6e644 100644
+--- a/node_modules/react-native-share/ios/RNShare.h
++++ b/node_modules/react-native-share/ios/RNShare.h
+@@ -9,8 +9,12 @@
+ #endif
+ 
+ #if RCT_NEW_ARCH_ENABLED
++#if __has_include(<RNShareSpec/RNShareSpec.h>)
++#import <RNShareSpec/RNShareSpec.h>
++#else
+ #import "RNShareSpec.h"
+ #endif
++#endif
+ 
+ @interface RNShare : NSObject <RCTBridgeModule, UIDocumentPickerDelegate>
+ @end
+diff --git a/node_modules/react-native-share/ios/RNShare.mm b/node_modules/react-native-share/ios/RNShare.mm
+index 4ca76b7..5887304 100644
+--- a/node_modules/react-native-share/ios/RNShare.mm
++++ b/node_modules/react-native-share/ios/RNShare.mm
+@@ -27,8 +27,12 @@
+ #import "RNShareUtils.h"
+ 
+ #if RCT_NEW_ARCH_ENABLED
++#if __has_include(<RNShareSpec/RNShareSpec.h>)
++#import <RNShareSpec/RNShareSpec.h>
++#else
+ #import "RNShareSpec.h"
+ #endif
++#endif
+ 
+ @implementation RNShare
+ 
 diff --git a/node_modules/react-native-share/react-native-spm-prefix.h b/node_modules/react-native-share/react-native-spm-prefix.h
 new file mode 100644
 index 0000000..af5cea0
@@ -92,3 +126,11 @@ index 0000000..af5cea0
 +#import <UIKit/UIKit.h>
 +#endif
 +#endif
+diff --git a/node_modules/react-native-share/spm-public-headers/README.md b/node_modules/react-native-share/spm-public-headers/README.md
+new file mode 100644
+index 0000000..4c568fb
+--- /dev/null
++++ b/node_modules/react-native-share/spm-public-headers/README.md
+@@ -0,0 +1,2 @@
++Intentionally empty public-headers dir for the SPM target (see Package.swift).
++The module is linked by name, so no headers need to be public.
