@@ -10,8 +10,9 @@ export type GetExploreFeedParams = {
   limit?: number;
 };
 
+/** Home feed: Current Affairs posts only. Same params/response as `api/explore/feed`. */
 const getExploreFeed = (params: GetExploreFeedParams) =>
-  apiInterceptor.get('api/explore/feed', { params });
+  apiInterceptor.get('api/explore/feed/current-affairs', { params });
 
 /** The user's saved posts (Bookmarks → Posts). */
 const getSavedExplorePosts = (params: { page: number; limit: number }) =>

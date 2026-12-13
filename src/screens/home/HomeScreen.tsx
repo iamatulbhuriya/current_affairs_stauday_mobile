@@ -49,7 +49,7 @@ import type { ExploreFeedTab, QuizPost } from '../../store/types/exploreTypes';
 
 /**
  * Home = the quiz feed, like the web home page ("For You" / "Following").
- * Data comes from `api/explore/feed` through the explore slice.
+ * Data comes from `api/explore/feed/current-affairs` (Current Affairs only) through the explore slice.
  */
 export default function HomeScreen({ navigation }: MainTabScreenProps<'Home'>) {
   const { colors } = useTheme();
