@@ -28,3 +28,14 @@ export function isAllExamsCategoryName(name?: string | null): boolean {
     .toLowerCase();
   return ALL_EXAMS_CATEGORY_NAMES.includes(normalized);
 }
+
+const CURRENT_AFFAIRS_CATEGORY_NAMES = ['current affairs', 'current affair'];
+
+/** New posts default to this category (CA Stauday is a current-affairs app). */
+export function isCurrentAffairsCategoryName(name?: string | null): boolean {
+  const normalized = String(name ?? '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+  return CURRENT_AFFAIRS_CATEGORY_NAMES.includes(normalized);
+}

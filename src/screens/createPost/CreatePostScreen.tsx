@@ -29,6 +29,7 @@ import { LANGUAGES } from '../../constants/languages';
 import { filterExamsByState, INDIAN_STATES } from '../../constants/signup';
 import {
   isAllExamsCategoryName,
+  isCurrentAffairsCategoryName,
   POST_MAX_EXAMS,
   POST_MAX_OPTIONS,
   POST_MIN_OPTIONS,
@@ -134,6 +135,17 @@ export default function CreatePostScreen({
     }
   };
 
+  // Category is fixed (picker disabled): new posts are always Current Affairs,
+  // set once categories load. Editing keeps the post's own category.
+  const defaultCategoryId = editing
+    ? 0
+    : categories.find(c => isCurrentAffairsCategoryName(c.name))?.id ?? 0;
+  useEffect(() => {
+    if (defaultCategoryId && categoryId === 0) {
+      setCategoryId(defaultCategoryId);
+    }
+  }, [defaultCategoryId, categoryId]);
+
   const categoryName = categories.find(c => c.id === categoryId)?.name;
   const isAllExams = isAllExamsCategoryName(categoryName);
 
@@ -192,7 +204,8 @@ export default function CreatePostScreen({
     : !!question.trim() ||
       !!explanation.trim() ||
       options.some(o => o.text.trim()) ||
-      categoryId > 0 ||
+      // The pre-filled Current Affairs default alone isn't an edit.
+      (categoryId > 0 && categoryId !== defaultCategoryId) ||
       examIds.length > 0;
 
   // Ask before throwing away a half-written quiz (Cancel, back, swipe).
@@ -360,6 +373,7 @@ export default function CreatePostScreen({
           }}
           error={errors.category}
           emptyText={optionsLoading ? t.loading : undefined}
+          disabled
         />
 
         <SelectField
