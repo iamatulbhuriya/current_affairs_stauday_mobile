@@ -16,6 +16,7 @@ import Svg, {
 } from 'react-native-svg';
 import { Text } from '../common/Text';
 import { LogoMark } from '../../assets/icons/SvgIcons/LogoMark';
+import { LOGO_BASELINE_DROP } from '../common/AppLogo';
 import { fonts } from '../../theme';
 import { strings } from '../../constants/strings';
 import {
@@ -308,7 +309,7 @@ export function ShareQuizImage({
   // Footer, a bit smaller than the web's (logo 64 → 46, prompt 42 → 32,
   // pill 30 → 24) so it doesn't overpower the question.
   const logoH = 46;
-  const nameSize = (24 / 28) * logoH;
+  const nameSize = (14 / 28) * logoH;
 
   return (
     <View
@@ -617,15 +618,19 @@ export function ShareQuizImage({
             allowFontScaling={false}
             style={[
               styles.heading,
-              styles.centered,
+              styles.logoName,
               {
-                marginLeft: px((3 / 28) * logoH),
+                lineHeight: px(nameSize * 1.2),
+                transform: [
+                  { translateY: px(nameSize * LOGO_BASELINE_DROP) },
+                ],
+                marginLeft: px((2 / 28) * logoH),
                 fontSize: px(nameSize),
                 letterSpacing: px(nameSize * 0.02),
               },
             ]}
           >
-            {strings.common.appNameSuffix}
+            {strings.common.logoName}
           </Text>
           <View
             style={[
@@ -720,4 +725,6 @@ const styles = StyleSheet.create({
    * pushes custom-font glyphs off-center on iOS) and no Android padding.
    */
   centered: { includeFontPadding: false, textAlignVertical: 'center' },
+  /** Baseline on the bottom of the "C" mark, same as AppLogo. */
+  logoName: { alignSelf: 'flex-end', includeFontPadding: false },
 });

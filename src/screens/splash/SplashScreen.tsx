@@ -38,7 +38,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Same logo as the web / Home header: "S" mark + "tauday". */}
+      {/* Same logo as the Home header: "C" mark + "urrent Affairs". */}
       <AppLogo
         height={44}
         withName

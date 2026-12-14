@@ -7,9 +7,9 @@
  */
 export const strings = {
   common: {
-    appName: 'Stauday',
-    /** Wordmark after the "S" logo mark (web AppLogo). */
-    appNameSuffix: 'tauday',
+    appName: 'Current Affairs',
+    /** Wordmark after the "C" logo mark, reading as "Current affairs". */
+    logoName: 'urrent affairs',
     comingSoon: 'Coming soon',
     /** Toast for a locked feature, e.g. "Leaderboard is coming soon". */
     featureComingSoon: (feature: string) => `${feature} is coming soon`,

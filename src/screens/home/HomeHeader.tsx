@@ -24,7 +24,7 @@ export function HomeHeader({ feed, onSwitchFeed }: Props) {
 
   return (
     <Header
-      left={<AppLogo height={26} withName style={styles.logo} />}
+      left={<AppLogo height={26} style={styles.logo} />}
       right={
         <Pressable
           accessibilityRole="button"

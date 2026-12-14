@@ -17,13 +17,19 @@ import { Text } from './Text';
 /** Entrance timings (ms). */
 const FADE_IN_MS = 500;
 const PAUSE_MS = 150;
-/** Delay between letters of "tauday" as they slide in. */
+/** Delay between letters of the name as they slide in. */
 const LETTER_STAGGER_MS = 55;
+/**
+ * The name is bottom-aligned with the mark, then moved down by this ×
+ * fontSize so its baseline sits on the C's bottom. ~0.25 is the space under
+ * the baseline in a 1.2× Poppins line; the extra drops it a bit lower.
+ */
+export const LOGO_BASELINE_DROP = 0.44;
 
 export type AppLogoProps = {
-  /** Height of the "S" mark; the wordmark scales with it. */
+  /** Height of the logo mark; the wordmark scales with it. */
   height?: number;
-  /** Show "tauday" next to the mark, reading as "Stauday". */
+  /** Show "urrent Affairs" after the "C" mark, reading as "Current Affairs". */
   withName?: boolean;
   /**
    * Play an entrance once on mount (splash): the mark fades in centered,
@@ -37,9 +43,9 @@ export type AppLogoProps = {
 };
 
 /**
- * Stauday logo, same as the web `AppLogo`: the "S" mark + "tauday" in the
- * heading font (bold, +2% letter spacing). Proportions follow the web:
- * at a 28pt mark the name is 24pt with a 3pt gap.
+ * Current Affairs logo: the "C" mark + "urrent Affairs" in the heading font
+ * (bold, +2% letter spacing). At a 28pt mark the name is 14pt with a 2pt
+ * gap, so the text reads as a continuation of the C.
  */
 export function AppLogo({
   height = 28,
@@ -49,10 +55,10 @@ export function AppLogo({
   style,
 }: AppLogoProps) {
   const { colors } = useTheme();
-  const fontSize = Math.round((height * 24) / 28);
-  const gap = (height * 3) / 28;
+  const fontSize = Math.round((height * 14) / 28);
+  const gap = (height * 2) / 28;
 
-  const letters = useMemo(() => [...strings.common.appNameSuffix], []);
+  const letters = useMemo(() => [...strings.common.logoName], []);
   const start = animated ? 0 : 1;
   /** Mark fade-in (0 → 1). */
   const fade = useRef(new Animated.Value(start)).current;
@@ -66,7 +72,7 @@ export function AppLogo({
   const onEndRef = useRef(onAnimationEnd);
   onEndRef.current = onAnimationEnd;
 
-  // Width of "tauday": the mark starts shifted right by half of it (+ gap)
+  // Width of the name: the mark starts shifted right by half of it (+ gap)
   // so it sits in the exact center until the name appears.
   const [nameWidth, setNameWidth] = useState(0);
   const onNameLayout = (e: LayoutChangeEvent) =>
@@ -139,6 +145,7 @@ export function AppLogo({
       fontSize,
       lineHeight: Math.round(fontSize * 1.2),
       letterSpacing: fontSize * 0.02,
+      transform: [{ translateY: fontSize * LOGO_BASELINE_DROP }],
     },
   ];
 
@@ -203,14 +210,14 @@ export function AppLogo({
           })}
         </View>
       ) : withName ? (
-        <Text style={nameStyle}>{strings.common.appNameSuffix}</Text>
+        <Text style={nameStyle}>{strings.common.logoName}</Text>
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flexDirection: 'row', alignItems: 'center' },
+  root: { flexDirection: 'row', alignItems: 'flex-end' },
   name: { fontFamily: fonts.heading.bold },
   letters: { flexDirection: 'row' },
 });
