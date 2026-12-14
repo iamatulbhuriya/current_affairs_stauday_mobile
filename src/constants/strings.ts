@@ -340,7 +340,7 @@ export const strings = {
     editTitle: 'Edit post',
     editDraftTitle: 'Edit draft',
     lockedHint:
-      'This post already has votes. Question and options are locked. You can still update the explanation, category, language, correct answer, and status. To edit the question or options, turn on “Save as draft” — existing votes will be cleared.',
+      'This post already has votes. Question and options are locked. You can still update the explanation, language, correct answer, and status. To edit the question or options, turn on “Save as draft” — existing votes will be cleared.',
     save: 'Save',
     publish: 'Publish',
     updated: 'Post updated',
@@ -390,6 +390,8 @@ export const strings = {
     keepEditing: 'Keep editing',
     errors: {
       category: 'Select a category',
+      categoryUnavailable:
+        'Current Affairs category is not available right now. Please try again.',
       language: 'Select a language',
       exams: 'Select at least one exam',
       question: 'Question is required',

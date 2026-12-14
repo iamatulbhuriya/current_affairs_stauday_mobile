@@ -135,7 +135,7 @@ export default function CreatePostScreen({
     }
   };
 
-  // Category is fixed (picker disabled): new posts are always Current Affairs,
+  // Category is fixed and hidden: new posts are always Current Affairs,
   // set once categories load. Editing keeps the post's own category.
   const defaultCategoryId = editing
     ? 0
@@ -176,10 +176,6 @@ export default function CreatePostScreen({
   const languageOptions = useMemo(
     () => LANGUAGES.map(l => ({ id: l.id, name: l.title })),
     [],
-  );
-  const categoryOptions = useMemo(
-    () => categories.map(c => ({ id: c.id, name: c.name })),
-    [categories],
   );
 
   // Voted posts: question/options locked unless moved back to draft.
@@ -280,6 +276,10 @@ export default function CreatePostScreen({
       next.explanation = t.errors.explanation;
     }
     setErrors(next);
+    if (next.category) {
+      // Category field is hidden (always Current Affairs), so say it here.
+      setFormError(t.errors.categoryUnavailable);
+    }
     if (Object.keys(next).length) {
       return;
     }
@@ -361,20 +361,6 @@ export default function CreatePostScreen({
           {editing?.hasVotes ? t.lockedHint : t.hint}
         </Text>
 
-        <SelectField
-          label={t.category}
-          placeholder={t.selectCategory}
-          searchPlaceholder={t.searchCategories}
-          options={categoryOptions}
-          value={categoryId || null}
-          onChange={v => {
-            setCategoryId(Number(v));
-            clearError('category');
-          }}
-          error={errors.category}
-          emptyText={optionsLoading ? t.loading : undefined}
-          disabled
-        />
 
         <SelectField
           label={t.language}
